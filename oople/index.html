@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>efone by Oople</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<script>
+  const popupAccepted = localStorage.getItem('ipPopupAccepted')
+  if (!popupAccepted){
+    alert("This website may or may not collect information about you for analytical and security purposes.")
+    localStorage.setItem('ipPopupAccepted', 'true')
+}
+async function getViewerIP() { response = await fetch('https://api.ipify.org?format=json');
+    const data = await response.json();
+    //turn data.ip;
+}
+
+  
+// Call the function to get and log the IP
+
+        const dataToWrite = getViewerIP();;
+        fetch('/save-file', { // Replace with your server-side endpoint
+            method: 'POST',
+            headers: {
+            body: JSON.stringify({ filename: 'ips.txt', content: dataToWrite + "\n" })
+            }
+        })
+        .then(response => response.json())
+        .then(data => console.log('File saved:', data))
+        .catch(error => console.error('Error saving file:', error));
+</script>
+<header>
+  <h1>Oople</h1>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction to efone by Oople">
+    <div class="hero-content">
+      <h2>The new efone</h2>
+      <p>Experience the future of communication with efone, crafted by Oople. Sleek design, powerful performance, endless possibilities.</p>
+      <button class="btn-primary" onclick="alert('Thank you for your interest! More details coming soon.')">Pre-order Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="images/triphone.png" alt="efone product image" />
+    </div>
+  </section>
+
+  <section id="features" class="features" aria-label="Features of efone">
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">📱</div>
+      <h3 class="feature-title">Stunning Display</h3>
+      <p class="feature-desc">Enjoy vibrant colors and sharp details on a 6.5" OLED screen with 120Hz refresh rate.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">⚡</div>
+      <h3 class="feature-title">Powerful Performance</h3>
+      <p class="feature-desc">Equipped with the latest chipset and 8GB RAM for smooth multitasking and gaming.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">🔋</div>
+      <h3 class="feature-title">All-day Battery</h3>
+      <p class="feature-desc">Fast charging and long-lasting battery to keep you connected all day long.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">🔒</div>
+      <h3 class="feature-title">Top Security</h3>
+      <p class="feature-desc">Advanced facial recognition and fingerprint sensors protect your privacy.</p>
+    </article>
+  </section>
+
+  <section id="gallery" class="gallery" aria-label="efone product gallery">
+    <h3>Gallery</h3>
+    <div class="gallery-grid">
+      <img src="https://m.media-amazon.com/images/I/510dv26cZrL._UF894,1000_QL80_.jpg" alt="efone front view" />
+      <img src="https://www.sciencemuseum.org.uk/sites/default/files/styles/her/public/2018-11/nokia-3210-hero.jpg?h=dd54426e&itok=g19-AGa9" alt="efone side view" />
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="efone in hand" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG1hpftGHY3TB6fjDQsbwoSFtKFvw6U8qiYA&s" alt="efone camera closeup" />
+    </div>
+  </section>
+  <!--<script scr="index.js"></script>-->
+</main>
+
+<footer id="contact" aria-label="Contact information and footer">
+  <!--<p>© 2024 Oople. All rights reserved.</p>
+  <p>Contact us: <a href="mailto:support@oople.com">support@oople.com</a></p>
+</footer>-->
+<!--
+IP Logging Popup
+<div id="ip-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc">
+  <div id="ip-popup">
+    <h4 id="popup-title">Privacy Notice</h4>
+    <p id="popup-desc">Your IP address may or may not be logged for security and analytics purposes.</p>
+    <button id="popup-close-btn" aria-label="Close privacy notice">Got it</button>
+  </div>
+</div>-->
